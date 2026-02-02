@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz - Test Your Knowledge & Win Big</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>QuizMaster</span>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#my-profile" class="nav-link">My Profile</a></li>
+                    <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
+                    <li><a href="#login" class="btn-login">Login</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-heading">Test Your Knowledge & Win Big</h1>
+                <p class="hero-subheading">Dive into an exciting range of quizzes designed to challenge and education</p>
+                <button class="btn-cta" id="startQuizBtn">Start Quiz Now</button>
+            </div>
+            <div class="hero-image">
+                <div class="quiz-illustration">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="introduction">
+        <div class="container">
+            <h2 class="section-title">Welcome to QuizMaster</h2>
+            <p class="section-description">Challenge yourself with a variety of quizzes across multiple categories. Whether you're a trivia enthusiast or looking to test your knowledge, we have something for everyone!</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Multiple Categories</h3>
+                    <p>Explore quizzes in science, history, technology, and more</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Achievements</h3>
+                    <p>Earn badges and rewards as you complete quizzes</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Community</h3>
+                    <p>Compete with friends and climb the leaderboard</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            
+            <!-- Rules Screen -->
+            <div id="rulesScreen" class="quiz-screen active">
+                <h2>Quiz Rules</h2>
+                <div class="rules-content">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Read each question carefully before answering</li>
+                        <li><i class="fas fa-check-circle"></i> You have 15 seconds to answer each question</li>
+                        <li><i class="fas fa-check-circle"></i> Each correct answer earns you 10 points</li>
+                        <li><i class="fas fa-check-circle"></i> No negative marking for wrong answers</li>
+                        <li><i class="fas fa-check-circle"></i> You can exit the quiz anytime</li>
+                    </ul>
+                    <div class="rules-buttons">
+                        <button class="btn-secondary" id="exitRules">Exit</button>
+                        <button class="btn-primary" id="continueQuiz">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quizScreen" class="quiz-screen">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <span class="question-counter">Question <span id="currentQuestion">1</span>/<span id="totalQuestions">10</span></span>
+                        <span class="timer" id="timer">15s</span>
+                    </div>
+                </div>
+                <div class="quiz-body">
+                    <h3 class="question-text" id="questionText">Loading question...</h3>
+                    <div class="options" id="optionsContainer">
+                        <!-- Options will be dynamically inserted -->
+                    </div>
+                </div>
+                <div class="quiz-footer">
+                    <button class="btn-secondary" id="exitQuiz">Exit Quiz</button>
+                    <button class="btn-primary" id="nextQuestion" disabled>Next Question</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="quiz-screen">
+                <div class="results-content">
+                    <i class="fas fa-star results-icon"></i>
+                    <h2>Quiz Completed!</h2>
+                    <div class="score-display">
+                        <p class="score-label">Your Score</p>
+                        <p class="score-value" id="finalScore">0/10</p>
+                    </div>
+                    <div class="results-message" id="resultsMessage"></div>
+                    <div class="results-buttons">
+                        <button class="btn-secondary" id="closeResults">Close</button>
+                        <button class="btn-primary" id="retakeQuiz">Retake Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Profile Section -->
+    <section id="my-profile" class="profile-section">
+        <div class="container">
+            <h2 class="section-title">My Profile</h2>
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3>Quiz Enthusiast</h3>
+                        <p class="profile-email">user@example.com</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="stat-value">15</span>
+                        <span class="stat-label">Quizzes Taken</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <span class="stat-value">850</span>
+                        <span class="stat-label">Total Points</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-medal"></i>
+                        <span class="stat-value">5</span>
+                        <span class="stat-label">Achievements</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="container">
+            <h2 class="section-title">Leaderboard</h2>
+            <div class="leaderboard-card">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Score</th>
+                            <th>Quizzes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="top-rank">
+                            <td><i class="fas fa-crown"></i> 1</td>
+                            <td>Sarah Johnson</td>
+                            <td>2,450</td>
+                            <td>45</td>
+                        </tr>
+                        <tr class="top-rank">
+                            <td><i class="fas fa-medal"></i> 2</td>
+                            <td>Mike Chen</td>
+                            <td>2,380</td>
+                            <td>42</td>
+                        </tr>
+                        <tr class="top-rank">
+                            <td><i class="fas fa-award"></i> 3</td>
+                            <td>Emma Davis</td>
+                            <td>2,290</td>
+                            <td>40</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>James Wilson</td>
+                            <td>2,180</td>
+                            <td>38</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Lisa Anderson</td>
+                            <td>2,050</td>
+                            <td>35</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements-section">
+        <div class="container">
+            <h2 class="section-title">Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card unlocked">
+                    <i class="fas fa-rocket"></i>
+                    <h3>First Steps</h3>
+                    <p>Complete your first quiz</p>
+                </div>
+                <div class="achievement-card unlocked">
+                    <i class="fas fa-fire"></i>
+                    <h3>On Fire</h3>
+                    <p>Answer 5 questions correctly in a row</p>
+                </div>
+                <div class="achievement-card locked">
+                    <i class="fas fa-gem"></i>
+                    <h3>Perfect Score</h3>
+                    <p>Get 100% on any quiz</p>
+                </div>
+                <div class="achievement-card locked">
+                    <i class="fas fa-clock"></i>
+                    <h3>Speed Demon</h3>
+                    <p>Complete a quiz in under 2 minutes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">QuizMaster</h3>
+                    <p>Challenge yourself and compete with friends. Test your knowledge across various topics and climb the leaderboard!</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#my-profile">My Profile</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                        <li><a href="#login">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@quizmaster.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Quiz Street, Learning City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 QuizMaster. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
